@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .preview-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #764ba2;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .description {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .countdown-container {
+            margin: 30px 0;
+        }
+
+        .countdown-text {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .countdown {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #764ba2;
+            text-shadow: 0 2px 10px rgba(118, 75, 162, 0.3);
+            margin: 20px 0;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            width: 100%;
+            transform-origin: left;
+            animation: progressShrink 20s linear forwards;
+        }
+
+        @keyframes progressShrink {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .preview-container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .countdown {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <div class="logo">
+            <span class="logo-icon">✨</span>
+            <span>Description</span>
+        </div>
+        
+        
+        <p class="description">
+            My main objective of my Project is<br>Protecting Every Internet Users in Online
+            <br><br>
+            The page will showcase all my  ideas with short description below there toggles,<br> which will help users understand the features
+            <br>
+            Almost all my features are implemented in the group. To atleast aviod from the cyber attacks and cyber threats.
+            <br>
+            Page will start from the creating group. All my features are only for showcasing my Ideas. 
+            
+        </p>
+        
+        <div class="countdown-container">
+            <p class="countdown-text">Opening in:</p>
+            <div class="countdown" id="countdown">20</div>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const countdownElement = document.getElementById('countdown');
+            let countdownValue = 20;
+            
+            // Update countdown every second
+            const countdownInterval = setInterval(function() {
+                countdownValue--;
+                countdownElement.textContent = countdownValue;
+                
+                // Add pulse animation when countdown reaches 5
+                if (countdownValue <= 5) {
+                    countdownElement.classList.add('pulse');
+                }
+                
+                // Redirect when countdown reaches 0
+                if (countdownValue <= 0) {
+                    clearInterval(countdownInterval);
+                    // Redirect to home.html in the same folder
+                    window.location.href = "home.html";
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
