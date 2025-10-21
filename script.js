@@ -56,7 +56,7 @@
 
   // Demo messages
   const demoMessageTexts = [
-    "Hey everyone! How your Day Today"
+    "Chat with ai using /ai then your message"
   ];
 
   // Initialize contacts list
@@ -314,7 +314,7 @@ async function generateAIResponse(userMessage) {
         messages: [
           {
             role: 'system',
-            content: 'You are Demo AI.\n1. Keep responses very short and concise (1-2 sentences maximum).\n2. Be direct and avoid unnecessary explanations\n3. Use simple friendly, clear language that everyone can understand'
+            content: 'You are Demo AI.\n1. Keep responses very short and concise sentences maximum 3 lines.\n2. Be direct and avoid unnecessary explanations\n3. Use simple friendly, clear language that everyone can understand'
           },
           {
             role: 'user',
@@ -427,3 +427,4 @@ async function generateAIResponse(userMessage) {
   // Initialize contacts on page load
   initializeContacts();
   
+
