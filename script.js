@@ -305,7 +305,7 @@ async function generateAIResponse(userMessage) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer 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',
+        'Authorization': 'Bearer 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',
         'HTTP-Referer': window.location.origin,
         'X-Title': 'YUVAi_Global_Challenge_Page'
       },
@@ -427,4 +427,5 @@ async function generateAIResponse(userMessage) {
   // Initialize contacts on page load
   initializeContacts();
   
+
 
