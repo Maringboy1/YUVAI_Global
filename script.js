@@ -310,11 +310,11 @@ async function generateAIResponse(userMessage) {
         'X-Title': 'YUVAi_Global_Challenge_Page'
       },
       body: JSON.stringify({
-        model: 'deepseek/deepseek-r1',
+        model: 'google/gemma-4-31b-it:free',
         messages: [
           {
             role: 'system',
-            content: 'You are Demo AI.\n1. Keep responses very short and concise sentences maximum 3 lines.\n2. Be direct and avoid unnecessary explanations\n3. Use simple friendly, clear language that everyone can understand'
+            content: 'You are Komo AI.\n1. Keep responses very short and concise sentences maximum 3 lines.\n2. Be direct and avoid unnecessary explanations\n3. Use simple friendly, clear language that everyone can understand'
           },
           {
             role: 'user',
